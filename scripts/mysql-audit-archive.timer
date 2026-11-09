@@ -1,0 +1,10 @@
+[Unit]
+Description=Executa a coleta MySQL a cada 10 minutos
+
+[Timer]
+OnCalendar=*-*-* *:00/10:00
+Persistent=true
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target
