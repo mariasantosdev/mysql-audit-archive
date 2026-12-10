@@ -24,8 +24,8 @@ Para o dynamic group `mysql-log-exporters`, use estas policies, ajustando o
 compartimento e o bucket ao seu ambiente:
 
 ```text
-Allow dynamic-group mysql-log-exporters to manage objects in compartment id <OCID_DO_COMPARTIMENTO_DO_BUCKET> where all {target.bucket.name='mysql-audit-archive', target.object.name='audit/*', request.permission='OBJECT_CREATE', request.operation='PutObject'}
-Allow dynamic-group mysql-log-exporters to inspect objects in compartment id <OCID_DO_COMPARTIMENTO_DO_BUCKET> where all {target.bucket.name='mysql-audit-archive', target.object.name='audit/*', request.operation='HeadObject'}
+Allow dynamic-group <DYNAMIC_GROUP_NAME> to manage objects in compartment id <OCID_DO_COMPARTIMENTO_DO_BUCKET> where all {target.bucket.name='<BUCKET_NAME>', target.object.name='audit/*', request.permission='<OBJECT_CREATE>', request.operation='PutObject'}
+Allow dynamic-group <DYNAMIC_GROUP_NAME> to inspect objects in compartment id <OCID_DO_COMPARTIMENTO_DO_BUCKET> where all {target.bucket.name='<BUCKET_NAME>', target.object.name='audit/*', request.operation='HeadObject'}
 ```
 
 Para recursos no compartimento raiz, use `in tenancy`. Qualifique o dynamic group
@@ -134,14 +134,14 @@ Configurações anteriores com Vault continuam funcionando. Para usá-lo, **remo
 ```ini
 MYSQL_USER_SECRET_OCID=ocid1.vaultsecret...
 MYSQL_PASSWORD_SECRET_OCID=ocid1.vaultsecret...
-OCI_VAULT_REGION=sa-vinhedo-1
+OCI_VAULT_REGION=<REGION>
 ```
 
 Cada secret deve conter somente o usuário ou a senha em texto UTF-8. A identidade
 da VM precisa ler os dois secrets; adicione uma policy para cada OCID:
 
 ```text
-Allow dynamic-group mysql-log-exporters to read secret-bundles in compartment id <OCID_DO_COMPARTIMENTO_DOS_SECRETS> where all {target.secret.id='<OCID_DO_SECRET>', request.permission='SECRET_BUNDLE_READ', request.operation='GetSecretBundle'}
+Allow dynamic-group <DYNAMIC_GROUP_NAME> to read secret-bundles in compartment id <OCID_DO_COMPARTIMENTO_DOS_SECRETS> where all {target.secret.id='<OCID_DO_SECRET>', request.permission='SECRET_BUNDLE_READ', request.operation='GetSecretBundle'}
 ```
 
 O cliente Vault só é criado quando essa opção é usada. Os valores são buscados
